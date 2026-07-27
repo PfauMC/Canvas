@@ -26,6 +26,19 @@
          }
  
          this.firstTick = false;
+@@ -1190,6 +_,12 @@
+             // Paper end
+ 
+             delta = this.maybeBackOffFromEdge(delta, moverType);
++            // Canvas start - region threading
++            if (!ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(this.level(), this.position(), delta, 16)) {
++                this.setDeltaMovement(Vec3.ZERO);
++                return;
++            }
++            // Canvas end - region threading
+             Vec3 movement = this.collide(delta);
+             double movementLength = movement.lengthSqr();
+             if (movementLength > 1.0E-7 || delta.lengthSqr() - movementLength < 1.0E-7) {
 @@ -1843,6 +_,11 @@
          boolean debugEntityBlockIntersections = this.level instanceof ServerLevel serverLevel
              && serverLevel.getServer().debugSubscribers().hasAnySubscriberFor(DebugSubscriptions.ENTITY_BLOCK_INTERSECTIONS);
